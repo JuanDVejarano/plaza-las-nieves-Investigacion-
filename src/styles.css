@@ -1,0 +1,149 @@
+:root {
+  --bg: #f6f1e7; --ink: #2b2a27; --muted: #6f6a5f; --line: #d9d1bf;
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: Georgia, "Times New Roman", serif; line-height: 1.5; }
+a { color: inherit; }
+button { font: inherit; }
+
+/* ---------- cabecera ---------- */
+.cabecera { padding: 22px 28px 14px; max-width: 1200px; margin: 0 auto; display: flex; gap: 20px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; }
+.cabecera h1 { margin: 0; font-size: clamp(24px, 3.2vw, 38px); letter-spacing: -.01em; line-height: 1.1; }
+.cabecera .sub { margin: 6px 0 0; color: var(--muted); font: 14px system-ui, sans-serif; }
+.cabecera .pregunta { margin: 6px 0 0; max-width: 760px; font-style: italic; font-size: 15px; color: var(--muted); }
+.btn360 { display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: #fff; text-decoration: none; border-radius: 999px; padding: 12px 20px; font: 600 15px system-ui, sans-serif; white-space: nowrap; }
+.btn360:hover { background: #000; }
+.btn360 svg { width: 22px; height: 22px; }
+
+/* ---------- mapa ---------- */
+.mapa { max-width: 1200px; margin: 0 auto; padding: 0 28px 30px; display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 24px; align-items: start; }
+.toolbar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; font: 14px system-ui, sans-serif; align-items: center; }
+.toolbar .sep { width: 1px; height: 24px; background: var(--line); margin: 0 6px; }
+.chip { border: 1.5px solid var(--line); background: #fff; border-radius: 999px; padding: 7px 14px; cursor: pointer; display: flex; align-items: center; gap: 8px; color: var(--ink); }
+.chip .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--c, #888); }
+.chip .shape { width: 12px; height: 12px; }
+.chip[aria-pressed="true"] { border-color: var(--c, var(--ink)); background: color-mix(in srgb, var(--c, #000) 10%, #fff); font-weight: 600; }
+.chip[aria-pressed="false"] { opacity: .45; }
+
+.plan-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; }
+.plano { width: 100%; height: auto; max-height: 82vh; display: block; }
+.zone-label { font: 600 13px system-ui, sans-serif; fill: #7d7359; letter-spacing: .12em; text-transform: uppercase; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.acceso-label { font: 600 10px system-ui, sans-serif; fill: #8d8368; text-anchor: middle; letter-spacing: .1em; text-transform: uppercase; pointer-events: none; }
+.pin { cursor: pointer; }
+.pin .halo { fill: var(--c); opacity: .2; transition: opacity .15s; }
+.pin .core { fill: var(--c); stroke: #fff; stroke-width: 2.5; }
+.pin text { font: 700 11px system-ui, sans-serif; fill: #fff; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.pin:hover .halo, .pin.active .halo { opacity: .45; }
+.pin.active .core { stroke: var(--ink); stroke-width: 3; }
+.pin:focus { outline: none; }
+.pin:focus-visible .core { stroke: var(--ink); }
+.legend { font: 13px system-ui, sans-serif; color: var(--muted); margin-top: 8px; display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+.legend svg { width: 14px; height: 14px; vertical-align: -2px; margin-right: 4px; }
+
+/* ---------- panel del punto ---------- */
+.panel { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; position: sticky; top: 16px; }
+.empty { padding: 26px; }
+.empty b { display: block; font-size: 21px; margin-bottom: 8px; }
+.empty p { margin: 0 0 14px; color: var(--muted); font: 15px/1.5 system-ui, sans-serif; }
+.empty .btn360 { font-size: 14px; padding: 10px 16px; }
+.photo { aspect-ratio: 4 / 3; background: #efe8d8; }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in; }
+.thumbs { display: flex; gap: 6px; padding: 8px 12px 0; }
+.thumbs button { border: 2px solid transparent; padding: 0; border-radius: 6px; overflow: hidden; width: 64px; height: 48px; cursor: pointer; background: none; }
+.thumbs button[aria-current="true"] { border-color: var(--ink); }
+.thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.body { padding: 14px 20px 20px; }
+.tags { display: flex; gap: 8px; flex-wrap: wrap; font: 600 12px system-ui, sans-serif; text-transform: uppercase; letter-spacing: .06em; }
+.tag { padding: 3px 10px; border-radius: 999px; color: #fff; background: var(--c); }
+.tag.tipo { background: transparent; color: var(--muted); border: 1.5px solid var(--line); }
+.tag.tipo.problema { color: #a3341c; border-color: #e3b3a6; }
+.body h2 { margin: 10px 0 2px; font-size: 22px; line-height: 1.2; }
+.fuente { font: 12px system-ui, sans-serif; color: var(--muted); }
+.body h3 { margin: 14px 0 4px; font: 700 12px system-ui, sans-serif; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.body p { margin: 0; font-size: 16px; }
+.ver360 { display: flex; align-items: center; justify-content: center; margin-top: 16px; padding: 10px; border-radius: 10px; background: var(--ink); color: #fff; text-decoration: none; font: 600 14px system-ui, sans-serif; }
+.ver360:hover { background: #000; }
+.nav { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; font: 14px system-ui, sans-serif; color: var(--muted); }
+.nav button { border: 1.5px solid var(--line); background: #fff; border-radius: 8px; padding: 6px 12px; cursor: pointer; color: var(--ink); }
+
+.visor { border: none; padding: 0; background: transparent; max-width: 96vw; max-height: 94vh; }
+.visor::backdrop { background: rgba(20, 18, 15, .85); }
+.visor img { max-width: 96vw; max-height: 90vh; display: block; border-radius: 8px; }
+.visor button { position: fixed; top: 14px; right: 18px; background: #fff; border: none; border-radius: 999px; width: 40px; height: 40px; font-size: 22px; cursor: pointer; }
+
+/* ---------- lista ---------- */
+.lista { max-width: 1200px; margin: 0 auto; padding: 10px 28px 30px; }
+.lista h2 { font-size: 24px; margin: 0 0 14px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; cursor: pointer; text-align: left; padding: 0; color: inherit; }
+.card:hover { border-color: #b8ad95; }
+.card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.card div { padding: 10px 12px 12px; }
+.card small { font: 600 11px system-ui, sans-serif; text-transform: uppercase; letter-spacing: .06em; color: var(--c); }
+.card b { display: block; font-size: 15px; line-height: 1.25; margin-top: 2px; }
+.pie { max-width: 1200px; margin: 0 auto; padding: 0 28px 30px; color: var(--muted); font: 13px system-ui, sans-serif; }
+.editbar { position: fixed; left: 16px; bottom: 16px; background: var(--ink); color: #fff; padding: 10px 14px; border-radius: 10px; font: 13px ui-monospace, monospace; z-index: 9; }
+.edit .plano { cursor: crosshair; }
+
+@media (max-width: 900px) {
+  .mapa { grid-template-columns: 1fr; padding: 0 16px 24px; }
+  .cabecera, .lista, .pie { padding-left: 16px; padding-right: 16px; }
+  .panel { position: static; }
+}
+
+/* ---------- recorrido 360 ---------- */
+.recorrido { position: fixed; inset: 0; display: flex; flex-direction: column; background: #111; color: #fff; font-family: system-ui, sans-serif; }
+.recorrido .top { display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: var(--bg); color: var(--ink); flex-wrap: wrap; }
+.recorrido .volver { text-decoration: none; font-weight: 600; font-size: 14px; border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 12px; background: #fff; }
+.recorrido h1 { margin: 0; font: 600 18px Georgia, serif; flex: 1; min-width: 180px; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tabs button { border: 1.5px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 12px; cursor: pointer; font: 600 13px system-ui, sans-serif; color: var(--ink); }
+.tabs button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.stage { position: relative; flex: 1; min-height: 300px; }
+.pano { position: absolute; inset: 0; }
+.detalle { position: absolute; left: 52px; top: 12px; background: rgba(20, 18, 15, .72); padding: 8px 12px; border-radius: 10px; font-size: 13px; max-width: 60%; pointer-events: none; z-index: 3; }
+.detalle b { display: block; font-size: 15px; }
+.mini { position: absolute; right: 12px; bottom: 12px; width: 150px; background: rgba(246, 241, 231, .93); border-radius: 10px; padding: 6px; z-index: 3; }
+.mini svg { width: 100%; height: auto; display: block; }
+.mini .nota { color: var(--ink); font-size: 12px; text-align: center; padding: 4px 2px 2px; }
+.mini .ruta { fill: none; stroke: #2b2a27; stroke-width: 6; stroke-dasharray: 2 12; stroke-linecap: round; opacity: .55; }
+.mini .yo { fill: #e0442a; stroke: #fff; stroke-width: 5; }
+.mini .cono { fill: #e0442a; opacity: .35; }
+.aviso { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 30px; z-index: 5; background: #1c1b19; line-height: 1.6; }
+.aviso code { background: #333; padding: 2px 6px; border-radius: 4px; }
+.controles { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: #1c1b19; }
+.controles button { background: #fff; color: var(--ink); border: none; border-radius: 999px; min-width: 40px; height: 40px; cursor: pointer; font: 600 15px system-ui, sans-serif; padding: 0 14px; }
+.controles button:disabled { opacity: .35; cursor: default; }
+.controles input[type="range"] { flex: 1; accent-color: #f0c14b; }
+.controles .tiempo { font: 13px ui-monospace, monospace; min-width: 98px; text-align: right; color: #ddd; white-space: nowrap; }
+
+/* hotspots de Pannellum */
+.hs-info { width: 34px; height: 34px; border-radius: 50%; background: var(--c); border: 3px solid #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, .5); cursor: pointer; display: flex; align-items: center; justify-content: center; font: 700 14px system-ui; color: #fff; }
+.pnlm-hotspot.hs-info, .pnlm-hotspot.hs-info:hover { background: var(--c); }
+.pnlm-hotspot.hs-flecha, .pnlm-hotspot.hs-flecha:hover { background: rgba(255, 255, 255, .88); }
+.hs-info::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 3px solid #fff; opacity: .7; animation: pulso 1.8s infinite; }
+@keyframes pulso { from { transform: scale(.7); opacity: .8; } to { transform: scale(1.4); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hs-info::after { animation: none; } }
+.hs-flecha { width: 56px; height: 56px; border-radius: 50%; background: rgba(255, 255, 255, .88); cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 10px rgba(0, 0, 0, .4); }
+.hs-flecha svg { width: 30px; height: 30px; }
+.hs-flecha span { position: absolute; top: 60px; font: 600 12px system-ui; color: #fff; text-shadow: 0 1px 3px #000; white-space: nowrap; }
+
+.tarjeta { position: absolute; left: 12px; bottom: 12px; width: min(340px, calc(100% - 180px)); background: #fff; color: var(--ink); border-radius: 12px; overflow: hidden; z-index: 4; box-shadow: 0 6px 30px rgba(0, 0, 0, .4); }
+.tarjeta img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.tarjeta div { padding: 10px 14px 14px; }
+.tarjeta small { font: 700 11px system-ui; text-transform: uppercase; letter-spacing: .06em; color: var(--c); }
+.tarjeta b { display: block; font: 600 17px/1.25 Georgia, serif; margin: 2px 0 6px; }
+.tarjeta p { margin: 0 0 10px; font-size: 14px; line-height: 1.45; }
+.tarjeta a { font-weight: 600; font-size: 14px; }
+.tarjeta .cerrar { position: absolute; top: 8px; right: 8px; background: #fff; border: none; border-radius: 999px; width: 30px; height: 30px; cursor: pointer; font-size: 18px; }
+
+@media (max-width: 640px) {
+  .mini { width: 96px; }
+  .tarjeta { width: calc(100% - 24px); bottom: auto; top: 12px; }
+  .detalle { max-width: calc(100% - 64px); }
+  .controles { gap: 6px; padding: 8px; }
+  .controles .tiempo { min-width: 0; font-size: 11px; }
+  .controles button span { display: none; }
+  .recorrido h1 { font-size: 16px; }
+}
